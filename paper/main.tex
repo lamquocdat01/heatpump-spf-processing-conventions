@@ -1,0 +1,317 @@
+\documentclass[pdflatex]{sn-jnl}
+\usepackage{graphicx}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{url}
+\usepackage[natbibapa]{apacite}
+\renewcommand{\doiprefix}{https://doi.org/\ignorespaces}
+\AtBeginDocument{\renewcommand{\BPBI}{.}\renewcommand{\BRetrievedFrom}{}}
+\makeatletter\let\inputtab\@@input\makeatother
+\input{numbers}
+\graphicspath{{figs/}}
+\raggedbottom
+
+\begin{document}
+
+\title[Processing conventions and field heat pump performance]{Same meters, different numbers: how processing conventions shift field-measured heat pump performance factors and programme comparisons}
+
+\abstract{Field-measured seasonal performance factors (SPF) of heat pumps are used to evaluate and compare subsidy programmes, but the processing between meter readings and published SPF is rarely reported.
+Heat-only registers are known to ignore defrost heat, by about \litDocDef{} SPF on average according to platform documentation; per-system distributions, resolution dependence and the role of cooling output are unquantified.
+This study recomputed the SPF of \nMain{} domestic heat pumps on an open monitoring platform for one year, and of \nSzero{} for a second period, under \cNspec{} processing specifications.
+In the \nBody{} systems without cooling periods, SPF from cumulative energy registers exceeded signed integration of power by a median of \shReg{} (95\,\% CI \shRegLo{}--\shRegHi{}; second period \shRegZ{}, $n=$\,\nBodyZero{}), mostly through heat.
+In the same \nTenV{} systems and \cWeeks{} weeks, clipping negative defrost heat raised SPF by \resClipFive{} at \cFiveMin{}-minute and \resClipTen{} at \cTenSec{}-second resolution.
+Choices other than the standby boundary gave a median within-system SPF range of \rgNoD{} ($n=$\,\nBody{}; \rgNoDZ{}, $n=$\,\nBodyZero{}).
+Signed integration reproduced the published SPF within \cTolSpf{} in \pvRzeroLe{}\,\% of the \nBody{} systems.
+In \nC{} of \nMain{} systems the platform added cooling output to heat, raising the published SPF above a heating SPF by a median of \coolGap{}.
+The register contrast equals about \litShareReg{}\,\% of the reported SPF gap between a national trial and this platform.
+Reports of field SPF should state the energy source, defrost sign convention and resolution, standby boundary and treatment of cooling.}
+
+\keywords{heat pump, seasonal performance factor, field monitoring, data processing, heat metering, energy performance indicators}
+
+\maketitle
+\shortcites{bre_2016,carroll2020,crawley2026,domoney2026,emoncms_app_2026,eoh2023,gleeson2013,guenther2020,hpmon_2026,hpmon_src_2026,iea_hpt_a52_2021,oem_bench_2024,oem_docs_eoh,oem_docs_intro,oem_emonhp,oem_forum_cooling_2024,oem_forum_defrost_2023,oem_forum_provenance_2026,openmeteo2026,rhpp_bias_2016,rhpp_detailed_2016,rhpp_final_2016,rosenow2026,sepemo2011}
+
+\section{Introduction}
+\label{sec:intro}
+The measured seasonal performance factor (SPF) of heat pumps is an outcome indicator for energy efficiency and decarbonisation programmes.
+Field trials report it to judge whether subsidised installations deliver the expected savings \citep{rhpp_final_2016,eoh2023}, reviews compare it across trials and countries \citep{gleeson2013,carroll2020}, and open platforms publish it for hundreds of homes \citep{hpmon_2026}.
+The largest open platform and the largest recent UK trial differ by more than one unit of SPF, \litHpm{} against \litEoh{}, and the difference has been attributed mainly to design and operation: flow temperatures, cycling and compressor modulation \citep{rosenow2026}.
+
+Such comparisons assume that the SPFs were obtained in the same way.
+Part of this is settled by convention: system boundaries H1--H4 define which components are included \citep{sepemo2011}, uncertainty guidelines address the meters \citep{iea_hpt_a52_2021}, and a framework for monitoring at scale has been proposed \citep{crawley2026}.
+The metering error itself has been quantified for single sites: \citet{domoney2026} compared self-monitored systems with an independent second measurement in \litDomHomes{} homes and found an SPF uncertainty of about $\pm$\litDomLo{} to $\pm$\litDomHi{}.
+
+Less is documented about the step between the meter readings and the published number.
+Heat meters register negative heat when defrost cycles draw heat from the water; the cumulative register of a heat-only meter does not decrease, while integrating instantaneous power subtracts it.
+This mechanism is known in the monitoring community \citep{oem_forum_defrost_2023}: the documentation of the open platform used here estimates that subtracting defrost losses typically lowers SPF by about \litDocDef{} and that the trial mean of \litEoh{} could be about \litEohAdj{} on that basis \citep{oem_docs_eoh}, and a forum post quotes a defrost factor of \litRhiFactor{} for heat output from UK subsidy metering guidance \citep{oem_forum_defrost_2023}.
+The question whether a platform's heat values come from registers or from integrated power has also been raised publicly, without a per-system comparison \citep{oem_forum_provenance_2026}.
+Further choices are made in processing: energy at logger or at averaged resolution, gaps dropped, filled or scaled, standby electricity inside or outside the boundary, and cooling output counted or excluded.
+What has not been reported is how large these choices are per system and across a fleet, whether the defrost effect depends on the logging resolution, how many systems are affected by cooling output, and whether published values can be reproduced from the public series.
+
+This study fills that gap on one open platform, using the redundancy already present in its data: two energy sources, two resolutions, the published SPF and the platform's processing code.
+It makes three contributions, each quantified in heating-only systems of the analysis year ($n=$\,\nBody{}) unless stated.
+First, it gives the per-system distribution of each processing effect with bootstrap intervals and a second period: registers exceed signed integration by a median of \shReg{}, and the within-system range across choices other than standby is \rgNoD{}.
+Second, it shows that the defrost effect depends on resolution: in the same \nTenV{} systems and weeks, clipping negative heat changes SPF by \resClipTen{} at \cTenSec{} seconds but by \resClipFive{} at \cFiveMin{} minutes.
+Third, it quantifies cooling output: in \nC{} systems (\pctC{}\,\%) the published SPF counts it as heat and exceeds a heating SPF that excludes cooling periods by a median of \coolGap{}; elsewhere signed integration reproduces the published value within \cTolSpf{} in \pvRzeroLe{}\,\% of systems.
+Table~\ref{tab:rq} lists the research questions.
+
+\begin{table}[!htbp]
+\caption{Research questions}
+\label{tab:rq}
+\tablebodyfont
+\begin{tabular}{p{0.08\linewidth}p{0.80\linewidth}}
+\toprule
+RQ1 & How much do valid processing choices change the field SPF of a system, and does the effect of the defrost sign convention depend on resolution? \\
+RQ2 & How much of the difference between register-based and integrated SPF is explained by heat-only counting? \\
+RQ3 & Can the published SPF be reproduced from the public series, and how does cooling output affect it? \\
+\botrule
+\end{tabular}
+\end{table}
+
+\section{Conventions documented by programmes and platforms}
+\label{sec:background}
+The SEPEMO-Build boundaries run from the heat pump unit alone (H1) to the whole heating system including back-up heaters and circulation pumps (H4) \citep{sepemo2011}.
+Within a boundary, the documents of large monitoring efforts state some processing choices and leave others open (Table~\ref{tab:prog}).
+The UK Renewable Heat Premium Payment (RHPP) trial recorded heat and electricity at \litTwoMin{}-minute intervals and discussed bias errors, but its reports do not state how defrost heat was treated \citep{rhpp_final_2016,rhpp_detailed_2016,rhpp_bias_2016}.
+For the Electrification of Heat trial, the platform documentation observed that cumulative heat did not dip at defrosts \citep{oem_docs_eoh}.
+The Fraunhofer ISE field study WPsmart subtracted defrost heat for air-source systems and removed cooling energy from the balance \citep{guenther2020}.
+HeatpumpMonitor.org integrates signed power and publishes, for each system, a combined SPF over all data and a running SPF that excludes periods with the compressor off \citep{hpmon_2026,emoncms_app_2026}.
+
+\begin{table}[!htbp]
+\caption{Processing conventions stated in the documentation of three monitoring programmes and the platform analysed here. ``Not stated'' means not found in the cited documents}
+\label{tab:prog}
+\tablebodyfont
+\setlength{\tabcolsep}{3pt}\begin{tabular}{L{0.14\linewidth}L{0.19\linewidth}L{0.18\linewidth}L{0.18\linewidth}L{0.20\linewidth}}
+\toprule
+Programme & Energy data & Defrost heat & Standby electricity & Cooling \\
+\midrule
+RHPP, UK & Heat and electricity at \litTwoMin{}-min intervals \citep{rhpp_final_2016} & Not stated \citep{rhpp_final_2016,rhpp_detailed_2016,rhpp_bias_2016} & Inside H4; not stated separately \citep{rhpp_final_2016} & Not stated \citep{rhpp_final_2016} \\
+Electrification of Heat, UK & \litTwoMin{}-min data \citep{oem_docs_eoh} & Cumulative heat does not dip at defrosts \citep{oem_docs_eoh} & Not stated \citep{oem_docs_eoh} & Not stated \citep{oem_docs_eoh} \\
+WPsmart, Germany & Electricity at \litOneMin{}-min resolution \citep{guenther2020} & Subtracted for air-source systems \citep{guenther2020} & Controller electricity included \citep{guenther2020} & Removed from the balance \citep{guenther2020} \\
+Heatpump\-Monitor\-.org & Signed power integrated at \cTenSec{}-s steps \citep{emoncms_app_2026,oem_forum_provenance_2026} & Subtracted \citep{emoncms_app_2026} & Included (combined SPF) or excluded (running SPF) \citep{hpmon_2026} & Inverted and added to heat; headline statistics exclude systems with summer cooling \citep{emoncms_app_2026,oem_docs_intro} \\
+\botrule
+\end{tabular}
+\end{table}
+
+\section{Data and methods}
+\label{sec:methods}
+\subsection{Data}
+\label{sec:data}
+Data came from HeatpumpMonitor.org under CC BY 4.0 \citep{hpmon_2026}.
+Systems were eligible if they were public, used the H4 boundary, declared MID-certified meters and had at least \cMinDays{} days of data in the analysis year, from \dVoneStart{} to \dVoneEnd{} (exclusive).
+Of the \nPlatformSys{} systems listed in the platform's metadata, \nIds{} were eligible; \nApiErr{} returned an interface error, leaving \nMain{}; none had more than \cMissPct{}\,\% missing steps.
+Five-minute averages of heat and electrical power were used, together with the platform's statistics table for the same window, which holds the published SPF, the energy totals of the cumulative registers and the heat and electricity classified as cooling.
+A second period of \nSzero{} systems, of which \nOverlap{} are also in the analysis year, ran from \dSzeroStart{} to \dSzeroEnd{}; it is not an independent replication, because it shares systems, loggers and processing code.
+For \cTenSys{} systems, stratified by heat meter brand and heat-weighted temperature difference, one week of \cTenSec{}-second data in each quarter (\cWeeks{} weeks per period) was available.
+Most systems log at \cTenSec{}-second intervals with a bundle that reads the heat meter over M-Bus and the electricity meter over Modbus \citep{oem_emonhp}.
+
+\subsection{Reference computation and processing choices}
+\label{sec:conv}
+The reference computation (R0) integrates signed heat and electrical power over all \cFiveMin{}-minute steps in which both are present, and divides the two energies.
+Five choices, each in use, were varied around it:
+(a) negative heat kept or clipped to zero, the latter as the register of a heat-only meter would count it;
+(b) energy from integrated power or from the cumulative registers, which the platform reports as energy totals; the register SPF is their ratio, computed here;
+(c) missing steps dropped, linearly interpolated, or the energy of each channel scaled by its coverage;
+(d) electricity at compressor-off steps (below \cOffW{}\,W) included or excluded;
+(e) \cFiveMin{}-minute or \cTenSec{}-second resolution, on the systems with \cTenSec{}-second data.
+Choices (a), (c) and (d) form \cNinteg{} integration specifications; registers give one further value per system, so a system has \cNspec{} specifications.
+A register value was set aside as a gross channel fault when it differed from R0 by more than a factor of \cRegLn{} (\nRegExcl{} systems in the analysis year, \nRegExclZ{} in the second period; \nRegMiss{} system had no register value).
+Choice (d) changes the boundary rather than the processing, so results are given with and without it.
+
+\subsection{How the platform computes its SPF}
+\label{sec:platform}
+The platform's daily statistics are produced by the open MyHeatpump application of emoncms \citep{emoncms_app_2026}, and its window statistics sum the daily rows \citep{hpmon_src_2026}.
+In the version read for this study (commit \dCommit{}, \dCommitDate{}), the combined SPF integrates signed heat at \cTenSec{}-second steps for every sample with valid heat and non-negative electricity.
+Gaps shorter than \cGapMin{}~minutes are filled with the preceding value.
+Samples flagged as cooling, by a cooling feed or by automatic detection when negative heat over a day reaches a quarter of positive heat (runs of at least \cAutoSec{}\,s), are inverted and added to the heat output; automatic detection was enabled in \dCoolAuto{} \citep{oem_forum_cooling_2024}.
+The tables used here were computed before this version was read, so the code describes the method, not necessarily every detail of past processing.
+
+\subsection{Systems with cooling periods}
+\label{sec:cool}
+Systems whose cooling-mode heat exceeded \cCoolPct{}\,\% of their platform heat are reported separately as systems with cooling periods; all other systems are called heating-only systems below.
+This separation was decided after the first results showed that the largest differences between published and recomputed SPF concentrated in these systems, and it is therefore exploratory.
+For a system with cooling periods R0 subtracts cooling output from heat and is not a heating SPF.
+A heating SPF was therefore computed by removing cooling-mode heat and cooling-mode electricity, as classified by the platform, from the platform totals; the same quantity computed from R0 and the platform's cooling energies served as a check.
+Whether flagged periods were true cooling was checked by the share of negative heat that fell between May and September.
+The threshold was varied between \cCoolPctHalf{} and \cCoolPctFive{}\,\% (Online Resource 1, Sect.~S3).
+
+\subsection{Register contrast}
+\label{sec:regmeth}
+The register contrast was split into a heat part, $\ln(H_{reg}/H_{R0})$, and an electricity part, $\ln(E_{reg}/E_{R0})$, whose difference is $\ln(\mathrm{SPF}_{reg}/\mathrm{SPF}_{R0})$.
+The heat part was compared with the annual share of negative heat at \cFiveMin{} minutes and with clipped heat over the same year, and the electricity part with electricity scaled by coverage.
+Registers are only available as totals over the window, so the \cTenSec{}-second clipping effect, observed on \cWeeks{} weeks, could not be compared with the register contrast over the same window directly.
+Instead the annual \cFiveMin{}-minute clipping effect of each system was multiplied by its ratio of \cTenSec{}-second to \cFiveMin{}-minute effect over the \cWeeks{} weeks; this assumes that the ratio holds over the year.
+
+\subsection{Statistics and analysis plans}
+\label{sec:stats}
+For each choice, the shift against R0 is the per-system difference with the other choices at the reference; intervals are 95\,\% bootstrap intervals over systems (\cBoot{} resamples).
+The within-system range is the difference between the largest and the smallest SPF of a system across its specifications; it grows with the number of specifications, so the individual shifts are the primary results.
+Rank shifts are absolute differences of a system's rank under a specification and under R0.
+The specifications, outputs and decision thresholds were written in an analysis plan whose hash was recorded locally before the computation, on data that had already been downloaded and explored; this is not a preregistration.
+A second plan, written after the first results, fixed the separation of systems with cooling periods, and a third plan fixed the analyses of Sects.~\ref{sec:cool}--\ref{sec:regmeth} after those results had been seen; their results are exploratory.
+The first plan required a median within-system range of at least \cRangeTen{} over all \cNspec{} specifications and all systems, which was met (\gRangeV{}); the ranges without the standby choice in heating-only systems reported below are under that value.
+The plans, the code and the derived tables are deposited with the code (Online Resource 1, Sect.~S1).
+
+\section{Results}
+\label{sec:results}
+\subsection{RQ1: processing choices and resolution}
+\label{sec:rq1}
+Every choice except gap handling shifted the median SPF (Table~\ref{tab:shifts}).
+The register-based SPF exceeded R0 by a median of \shReg{} (95\,\% CI \shRegLo{}--\shRegHi{}), and \shRegBig{}\,\% of systems differed by at least \cBigSpf{}; in the second period the median was \shRegZ{} (\shRegLoZ{}--\shRegHiZ{}).
+Clipping negative heat raised SPF by \shClip{} (\shClipLo{}--\shClipHi{}) at \cFiveMin{}-minute resolution, and excluding standby electricity by \shStby{} (\shStbyLo{}--\shStbyHi{}).
+Relative to the median SPF of \spfMed{}, these are \relReg{}, \relClip{} and \relStby{}\,\%; for a system with the median annual heat of \heatMed{}\,kWh they correspond to \dElReg{}, \dElClip{} and \dElStby{}\,kWh of electricity per year.
+Interpolating or scaling gaps left the median unchanged (below \cTolSpf{}), but \shInterpBig{}\,\% and \shScaleBig{}\,\% of systems shifted by at least \cBigSpf{}, and gap handling accounted for \vdCm{}\,\% of the within-system variance of the fleet (Online Resource 1, Table~S4).
+
+\begin{table}[!htbp]
+\caption{Shift of SPF against the reference computation R0 (signed heat, integrated power, gaps dropped, standby included, \cFiveMin{}-minute data) for each choice, with the other choices at the reference; heating-only systems ($n$ in the header). CI: bootstrap over systems}
+\label{tab:shifts}
+\tablebodyfont
+\setlength{\tabcolsep}{3pt}\inputtab tab_shifts.tex
+\end{table}
+
+The effect of clipping depended on resolution (Fig.~\ref{fig:platform}b).
+In the \nTenV{} heating-only systems with \cTenSec{}-second data, signed integration gave the same SPF at both resolutions over the same \cWeeks{} weeks (largest difference \resSignedMax{}).
+Clipping at \cTenSec{} seconds raised SPF by a median of \resClipTen{}, against \resClipFive{} for the same systems and weeks at \cFiveMin{} minutes, because averaging over five minutes already cancels part of the negative heat within each step.
+The second period gave \resClipTenZ{} against \resClipFiveZ{} ($n=$\,\nTenS{}).
+
+Taken together, the choices other than standby moved the SPF of a system over a median range of \rgNoD{} (\rgNoDLo{}--\rgNoDHi{}), and \rgNoDTen{}\,\% of systems spanned at least \cRangeTen{} (Fig.~\ref{fig:conv}a).
+In the second period the median range was \rgNoDZ{}, with \rgNoDTenZ{}\,\% of systems at or above \cRangeTen{}; it was \pdOvlRg{} in the \pdOvlN{} systems that are also in the analysis year and \pdNewRg{} in the \pdNewN{} new systems (Online Resource 1, Table~S6).
+With the standby choice the median range was \rgAll{} (\rgAllZ{}).
+Rankings changed less than values: with registers instead of R0, the median system moved \rkRegMed{} places and \rkRegTen{}\,\% of systems moved \cRankTen{} places or more.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_conventions.pdf}
+\caption{(a) Share of heating-only systems whose SPF range across processing choices reaches a given value, with and without the standby choice (analysis year: $n=$\,\nBody{}; second period: $n=$\,\nBodyZero{}). (b) Shift of each choice against R0 in the analysis year ($n=$\,\nBody{}); boxes show quartiles, whiskers extend to \cWhisk{} times the interquartile range, outliers not shown}
+\label{fig:conv}
+\end{figure}
+
+\subsection{RQ2: the register contrast}
+\label{sec:rq2}
+The register contrast came almost entirely from heat (exploratory).
+Register heat exceeded signed integrated heat by a median of \rdHeat{}\,\% (quartiles \rdHeatLo{} and \rdHeatHi{}\,\%), and register electricity exceeded integrated electricity by \rdElec{}\,\% (\rdElecLo{} and \rdElecHi{}\,\%), $n=$\,\rdN{}.
+The electricity part disappeared when integrated electricity was scaled by its coverage (median \rdElecScale{}\,\%), so it reflects energy that the registers count during data gaps.
+Register heat still exceeded clipped heat at \cFiveMin{} minutes by \rdHeatClip{}\,\%.
+The heat part correlated with the annual share of negative heat (Spearman \rdRho{}, $R^2=$\,\rdRtwo{}; second period \rdRhoZ{} and \rdRtwoZ{}) and differed between heat meter brands, from a median register contrast of \rdGapSon{} (Sontex, $n=$\,\rdNSon{}) to \rdGapKam{} (Kamstrup, $n=$\,\rdNKam{}) (Online Resource 1, Table~S5).
+
+Over the same year, the register contrast of the \swN{} systems with \cTenSec{}-second data was \swReg{} and the \cFiveMin{}-minute clipping effect \swClipYr{}, leaving \swResFive{} unexplained.
+The ratio of the \cTenSec{}-second to the \cFiveMin{}-minute clipping effect over the \cWeeks{} weeks had a median of \swRatio{}.
+Under the assumption that this ratio holds over the year, the annual clipping effect at logger resolution was \swEst{}, and the register contrast exceeded it by a median of \swRes{} (quartiles \swResLo{} and \swResHi{}; Spearman \swRho{}).
+Heat-only counting at logger resolution is therefore consistent with the median register contrast, but per system a residual remains that was not explained by the data available here.
+
+\subsection{RQ3: published and recomputed SPF, and cooling output}
+\label{sec:rq3}
+Over all systems, the published SPF and a recomputation that clipped negative heat differed with a standard deviation of \sdAllVone{}; the time window did not explain this, because the window of the analysis year equals the platform's window.
+In heating-only systems, R0 reproduced the published SPF within \cTolSpf{} in \pvRzeroLe{}\,\% of systems and within \cTolOne{} in \bodyLeOnePct{}\,\% (second period: \pvRzeroLeZ{} and \bodyLeOnePctZ{}\,\%), with a robust standard deviation (\cMad{} times the median absolute deviation) of \pvRzeroRsd{} (Fig.~\ref{fig:platform}a).
+A few systems drove the ordinary standard deviation of \pvRzeroSd{} (\pvRzeroSdZ{}): one system in the analysis year (\tlV{}) and \nBodyGtZ{} in the second period differed by more than \cTailSpf{}.
+In the second period, \tlNeg{} of these published values were lower than R0 by \tlNegLo{} to \tlNegHi{} and one was higher by \tlPosV{}; none had cooling-mode heat, and missing data were at most \tlMiss{}\,\%; their cause was not identified.
+
+Systems with cooling periods numbered \nC{} (\pctC{}\,\%) in the analysis year and \nCzero{} (\pctCzero{}\,\%) in the second period, and contained \nTailC{} of the \nTail{} systems (\nTailCzero{} of \nTailZero{}) whose published and recomputed SPF differed by more than \cTailSpf{}.
+Their negative heat fell between May and September to a median of \coolSeasC{}\,\%, against \coolSeasB{}\,\% for heating-only air-source systems, which supports true cooling rather than misclassified defrost.
+Their platform heat equalled the signed integral plus twice the cooling-mode heat within a median of \cIdV{}\,\%, as the inversion rule implies.
+Against a heating SPF that excludes cooling-mode heat and electricity, the published SPF was higher by a median of \coolGap{} (quartiles \coolGapLo{} and \coolGapHi{}; second period \coolGapZ{}).
+The two ways of computing the heating SPF agreed within a median of \coolSerDiff{}.
+In system \exId{}, for example, cooling-mode heat was \exCool{}\,\% of platform heat; the published SPF was \exP{}, the heating SPF \exHeat{}, and R0 \exR{}.
+The difference between the published SPF and R0 (median \cMedV{}) is therefore about twice the effect of counting cooling output, because R0 also subtracts that output from heat.
+Between \cCoolPctHalf{} and \cCoolPctFive{}\,\% the threshold changed the number of systems with cooling periods from \sensNHalf{} to \sensNFive{} but moved the median register contrast of the remaining systems only between \sensRegMin{} and \sensRegMax{} and their reproduction within \cTolSpf{} between \sensRepMin{} and \sensRepMax{}\,\%.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_platform_resolution.pdf}
+\caption{(a) Published minus recomputed SPF against the share of cooling-mode heat in platform heat (horizontal axis linear below \cSymlog{}\,\% and logarithmic above; systems without cooling-mode heat at zero); for systems with cooling periods both R0 and the heating SPF that excludes cooling periods are shown (analysis year: $n=$\,\nMain{}; second period: $n=$\,\nSzero{}). (b) Effect of clipping negative heat at \cFiveMin{}-minute and at \cTenSec{}-second resolution over the same \cWeeks{} weeks, heating-only systems with \cTenSec{}-second data; dashed line: equality}
+\label{fig:platform}
+\end{figure}
+
+\section{Discussion}
+\label{sec:discussion}
+\subsection{What the conventions mean for comparisons}
+The processing effects measured here are small relative to the SPF, \relClip{} to \relStby{}\,\% each, but they are systematic: they move the mean of a sample and do not average out over many homes.
+For the comparison between the platform and the Electrification of Heat trial, which differ by \litHpm{} against \litEoh{} \citep{rosenow2026}, the register contrast of this fleet equals about \litShareReg{}\,\% of the gap and the \cFiveMin{}-minute clipping effect about \litShareClip{}\,\%.
+This rests on the assumption, supported by the platform documentation but not tested here, that the trial's heat values behave like heat-only registers \citep{oem_docs_eoh}, and on the transfer of a contrast measured with this platform's meters and loggers to another fleet.
+Processing therefore explains a minor part of that gap, consistent with the attribution to design and operation by \citet{rosenow2026}, but it is not negligible against the differences that programme evaluations try to resolve, such as the gain from lower flow temperatures within one fleet.
+
+For the size of the defrost effect, the documentation estimate of about \litDocDef{} \citep{oem_docs_eoh} lies above the median found at \cFiveMin{} minutes (\shClip{}) and close to the register contrast (\shReg{}).
+The resolution result explains part of this difference: averaging over five minutes halves the measured defrost loss, so a dataset at averaged resolution understates the effect of the sign convention relative to the logger data.
+A programme that compares its SPF with a platform should therefore state the resolution at which negative heat was handled, not only the sign convention.
+
+Cooling output is a separate issue.
+The platform labels the indicator as combined and now shows cooling separately on its system pages, and its headline statistics exclude systems with summer cooling \citep{oem_docs_intro}; a listing on the platform in \dNoCool{} counted \litNoCool{} systems without active cooling \citep{oem_forum_provenance_2026}.
+Users of per-system values, however, receive a combined SPF that in \pctC{}--\pctCzero{}\,\% of this fleet exceeds the heating SPF by a median of \coolGap{}.
+
+\subsection{Relation to earlier studies}
+\citet{domoney2026} quantified metering bias by comparing two measurement systems in \litDomHomes{} homes, and \citet{crawley2026} proposed a common framework for monitoring at scale.
+The present study addresses a different component, processing, and needs no second measurement system, because it exploits the redundancy within the data of a whole fleet.
+The mechanism of the defrost effect and its typical size were known from non-peer-reviewed documentation \citep{oem_docs_eoh,oem_forum_defrost_2023}; what this study adds is the per-system distribution with intervals and a second period, the dependence on resolution, the decomposition of the register contrast, and the extent of the cooling issue.
+Meta-analyses of field trials have pointed to differences in boundaries and methods between trials \citep{gleeson2013}; the results here give the size of several such differences when boundary and meters are held fixed.
+Online Resource 1 (Sects.~S5--S9) reports the operating conditions of the fleet, metering-error scenarios, rank intervals, channel checks and an idle-state signature; these are descriptive and not used for the conclusions.
+
+\subsection{Reporting recommendations}
+\label{sec:recommend}
+Table~\ref{tab:recommend} lists what a report of field SPF should state and check, derived from the results above.
+
+\begin{table}[!htbp]
+\caption{Reporting recommendations for field SPF, with the effect observed in this fleet (medians; heating-only systems of the analysis year unless stated)}
+\label{tab:recommend}
+\tablebodyfont
+\begin{tabular}{L{0.19\linewidth}L{0.38\linewidth}L{0.30\linewidth}}
+\toprule
+Item & Recommendation & Observed effect \\
+\midrule
+Energy source & State registers or integrated power; report both where available & \shReg{} ($n=$\,\nBody{}) \\
+Sign of defrost heat & State whether negative heat is subtracted, and at which resolution & \resClipFive{} at \cFiveMin{} min, \resClipTen{} at \cTenSec{} s ($n=$\,\nTenV{}, \cWeeks{} weeks) \\
+Standby boundary & State whether compressor-off electricity is included & \shStby{} ($n=$\,\nBody{}) \\
+Cooling periods & Exclude cooling heat and electricity from a heating SPF; report the share of cooling & \coolGap{} above the heating SPF ($n=$\,\nC{}) \\
+Missing data & Report coverage and the gap method & median below \cTolSpf{}; \shInterpBig{}\,\% of systems shift by at least \cBigSpf{} \\
+Reproduction check & Recompute the published SPF from the public series & within \cTolSpf{} in \pvRzeroLe{}\,\% of systems \\
+\botrule
+\end{tabular}
+\end{table}
+
+\section{Limitations}
+\label{sec:limits}
+The registers could only be compared as totals over the window; register series were not available, and the annual \cTenSec{}-second clipping effect was extrapolated from \cWeeks{} weeks of \cTenSys{} systems.
+The platform code was read at one commit and may differ in detail from the version that produced the statistics tables.
+The cause of the remaining differences in \nBodyGtZ{} heating-only systems of the second period was not identified.
+The heating SPF of systems with cooling periods relies on the platform's classification of cooling; the seasonal check supports it but does not verify each period.
+The separation of systems with cooling periods and the analyses of the register contrast were decided after the first results.
+All data come from one self-selected platform, mainly in one country, with MID meters and at most \cMissPct{}\,\% missing data; the second period shares \nOverlap{} systems, the loggers and the processing code with the analysis year.
+The comparison with the national trial transfers a contrast from this fleet to another and is indicative only.
+
+\section{Conclusions}
+\label{sec:conclusions}
+On one open monitoring platform, valid processing choices changed the SPF of a heating-only system by a median of \rgNoD{} ($n=$\,\nBody{}; \rgNoDZ{} in the second period, $n=$\,\nBodyZero{}) without any change in meters or boundary.
+SPF from cumulative registers exceeded signed integration by \shReg{}, mostly through the heat registers and consistent on average with heat-only counting at logger resolution.
+The defrost effect doubled from \cFiveMin{}-minute to \cTenSec{}-second resolution in the same systems and weeks.
+Signed integration reproduced the published SPF except where cooling output was counted as heat, which raised the published SPF above a heating SPF by a median of \coolGap{} in \pctC{}--\pctCzero{}\,\% of systems.
+Reports of field SPF should state the energy source, the sign convention and resolution for defrost heat, the standby boundary and the treatment of cooling, and should check that published values can be reproduced from the underlying series.
+
+\backmatter
+
+\section*{Declarations}
+
+\bmhead{Funding}
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
+
+\bmhead{Competing interests}
+The author declares no competing interests.
+
+\bmhead{Ethics approval and consent to participate}
+Not applicable. The study uses only public, anonymised monitoring data.
+
+\bmhead{Consent for publication}
+Not applicable.
+
+\bmhead{Data availability}
+The monitoring data are public on HeatpumpMonitor.org and are used under CC BY 4.0. Hourly outdoor temperatures used in Online Resource 1 are from the Open-Meteo Historical Weather API \citep{openmeteo2026}. Bench data were taken from the OpenEnergyMonitor tests \citep{oem_bench_2024} and the BRE report \citep{bre_2016}.
+
+\bmhead{Code availability}
+The analysis code, the list of system identifiers, the derived tables and the analysis plans are deposited in a public repository; the link is given on the title page and is withheld here for double-blind review.
+
+\bibliographystyle{apacite}
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,105 @@
+source,page_pdf,table_fig,meter,installation,dT_ref_K,flow_ls,quantity,error_reported,error_K,method,mpe_class2_pct_dTmin3,ratio_abs_err_to_mpe
+AECOM 2016,90.0,Table 14,Sontex (Pt500 2-wire),pocket_group1 (grease/no-grease: column labels not separable in the text),5.5,0.5,dT_error_pct,-1.0,-0.1,regex parse of PDF text,2.1363636363636367,0.468
+AECOM 2016,90.0,Table 14,Sontex (Pt500 2-wire),pocket_group1 (grease/no-grease: column labels not separable in the text),6.1,0.5,dT_error_pct,0.0,0.0,regex parse of PDF text,1.9754098360655739,0.0
+AECOM 2016,90.0,Table 14,Sontex (Pt500 2-wire),pocket_group1 (grease/no-grease: column labels not separable in the text),8.3,0.5,dT_error_pct,-2.0,-0.1,regex parse of PDF text,1.5843373493975903,1.262
+AECOM 2016,90.0,Table 14,Sontex (Pt500 2-wire),pocket_group1 (grease/no-grease: column labels not separable in the text),11.4,0.5,dT_error_pct,2.0,0.3,regex parse of PDF text,1.2894736842105263,1.551
+AECOM 2016,90.0,Table 14,Sontex (Pt500 2-wire),pocket_group1 (grease/no-grease: column labels not separable in the text),16.5,0.5,dT_error_pct,-1.0,-0.2,regex parse of PDF text,1.0454545454545454,0.957
+AECOM 2016,90.0,Table 14,Sontex (Pt500 2-wire),pocket_group1 (grease/no-grease: column labels not separable in the text),21.2,0.5,dT_error_pct,1.0,0.1,regex parse of PDF text,0.9245283018867925,1.082
+AECOM 2016,90.0,Table 14,Sontex (Pt500 2-wire),pocket_group1 (grease/no-grease: column labels not separable in the text),28.7,0.5,dT_error_pct,-1.0,-0.2,regex parse of PDF text,0.8135888501742161,1.229
+AECOM 2016,90.0,Table 14,Sontex (Pt500 2-wire),surface_mounted (strapped),4.4,0.5,dT_error_pct,-39.0,-1.7,regex parse of PDF text,2.5454545454545454,15.321
+AECOM 2016,90.0,Table 14,Sontex (Pt500 2-wire),surface_mounted (strapped),12.3,0.5,dT_error_pct,-18.0,-2.2,regex parse of PDF text,1.2317073170731707,14.614
+AECOM 2016,90.0,Table 14,Sontex (Pt500 2-wire),surface_mounted (strapped),14.5,0.5,dT_error_pct,-19.0,-2.7,regex parse of PDF text,1.1206896551724137,16.954
+AECOM 2016,90.0,Table 14,Sontex (Pt500 2-wire),surface_mounted (strapped),20.9,0.5,dT_error_pct,-14.0,-2.9,regex parse of PDF text,0.930622009569378,15.044
+AECOM 2016,90.0,Table 14,Sontex (Pt500 2-wire),surface_mounted (strapped),24.2,0.5,dT_error_pct,-14.0,-3.4,regex parse of PDF text,0.8719008264462811,16.057
+AECOM 2016,90.0,Table 14,Sontex (Pt500 2-wire),pocket_group2 (grease/no-grease: column labels not separable in the text),4.6,0.5,dT_error_pct,2.0,0.1,regex parse of PDF text,2.456521739130435,0.814
+AECOM 2016,90.0,Table 14,Sontex (Pt500 2-wire),pocket_group2 (grease/no-grease: column labels not separable in the text),7.3,0.5,dT_error_pct,0.0,0.0,regex parse of PDF text,1.7328767123287672,0.0
+AECOM 2016,90.0,Table 14,Sontex (Pt500 2-wire),pocket_group2 (grease/no-grease: column labels not separable in the text),12.7,0.5,dT_error_pct,-1.0,-0.2,regex parse of PDF text,1.2086614173228347,0.827
+AECOM 2016,90.0,Table 14,Sontex (Pt500 2-wire),pocket_group2 (grease/no-grease: column labels not separable in the text),18.0,0.5,dT_error_pct,0.0,0.0,regex parse of PDF text,1.0,0.0
+AECOM 2016,90.0,Table 14,Sontex (Pt500 2-wire),pocket_group2 (grease/no-grease: column labels not separable in the text),24.8,0.5,dT_error_pct,0.0,-0.1,regex parse of PDF text,0.8629032258064516,0.0
+BRE/Butler 2016,65.0,Table 15,new DN25 (mean of 8 tests) meter 1,water bath (lab),,,dT_error_K,0.01,0.01,regex parse of PDF text,,
+BRE/Butler 2016,65.0,Table 15,new DN25 (mean of 8 tests) meter 2,water bath (lab),,,dT_error_K,0.03,0.03,regex parse of PDF text,,
+BRE/Butler 2016,65.0,Table 15,new DN25 (mean of 8 tests) meter 3,water bath (lab),,,dT_error_K,-0.12,-0.12,regex parse of PDF text,,
+BRE/Butler 2016,65.0,Table 15,new DN25 (mean of 8 tests) meter 4,water bath (lab),,,dT_error_K,-0.07,-0.07,regex parse of PDF text,,
+BRE/Butler 2016,65.0,Table 15,new DN25 (mean of 8 tests) meter 5,water bath (lab),,,dT_error_K,0.04,0.04,regex parse of PDF text,,
+BRE/Butler 2016,65.0,Table 15,new DN25 (mean of 8 tests) meter 6,water bath (lab),,,dT_error_K,0.04,0.04,regex parse of PDF text,,
+BRE/Butler 2016,65.0,Table 15,new DN25 (mean of 8 tests) meter 7,water bath (lab),,,dT_error_K,-0.06,-0.06,regex parse of PDF text,,
+BRE/Butler 2016,65.0,Table 15,new DN25 (mean of 8 tests) meter 8,water bath (lab),,,dT_error_K,-0.04,-0.04,regex parse of PDF text,,
+BRE/Butler 2016,65.0,Table 16,old DN20 vortex (mean of 6 tests) meter 1,water bath (lab),,,dT_error_K,-0.06,-0.06,regex parse of PDF text,,
+BRE/Butler 2016,65.0,Table 16,old DN20 vortex (mean of 6 tests) meter 2,water bath (lab),,,dT_error_K,0.02,0.02,regex parse of PDF text,,
+BRE/Butler 2016,65.0,Table 16,old DN20 vortex (mean of 6 tests) meter 3,water bath (lab),,,dT_error_K,0.01,0.01,regex parse of PDF text,,
+BRE/Butler 2016,65.0,Table 16,old DN20 vortex (mean of 6 tests) meter 4,water bath (lab),,,dT_error_K,0.01,0.01,regex parse of PDF text,,
+BRE/Butler 2016,65.0,Table 16,old DN20 vortex (mean of 6 tests) meter 5,water bath (lab),,,dT_error_K,0.01,0.01,regex parse of PDF text,,
+BRE/Butler 2016,65.0,Table 16,old DN20 vortex (mean of 6 tests) meter 6,water bath (lab),,,dT_error_K,0.03,0.03,regex parse of PDF text,,
+BRE/Butler 2016,54.0,Fig. 13,new DN25 UltrasonicB,lab rig,3.0,1.0,energy_error_pct,2.5,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,7.019444444444444,0.356
+BRE/Butler 2016,54.0,Fig. 13,new DN25 VortexA,lab rig,3.0,1.0,energy_error_pct,6.8,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,7.019444444444444,0.969
+BRE/Butler 2016,54.0,Fig. 13,new DN25 VortexB,lab rig,3.0,1.0,energy_error_pct,5.4,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,7.019444444444444,0.769
+BRE/Butler 2016,54.0,Fig. 13,new DN25 UltrasonicC,lab rig,3.0,1.0,energy_error_pct,3.3,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,7.019444444444444,0.47
+BRE/Butler 2016,54.0,Fig. 13,new DN25 UltrasonicD,lab rig,3.0,1.0,energy_error_pct,3.8,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,7.019444444444444,0.541
+BRE/Butler 2016,54.0,Fig. 13,new DN25 RotaryA,lab rig,3.0,1.0,energy_error_pct,-0.4,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,7.019444444444444,0.057
+BRE/Butler 2016,54.0,Fig. 13,new DN25 RotaryB,lab rig,3.0,1.0,energy_error_pct,1.1,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,7.019444444444444,0.157
+BRE/Butler 2016,55.0,Fig. 14,new DN25 VortexB,lab rig,5.0,0.05,energy_error_pct,3.5,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.78888888888889,0.605
+BRE/Butler 2016,55.0,Fig. 14,new DN25 VortexA,lab rig,5.0,0.05,energy_error_pct,1.9,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.78888888888889,0.328
+BRE/Butler 2016,55.0,Fig. 14,new DN25 UltrasonicC,lab rig,5.0,0.05,energy_error_pct,-2.1,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.78888888888889,0.363
+BRE/Butler 2016,55.0,Fig. 14,new DN25 UltrasonicB,lab rig,5.0,0.05,energy_error_pct,-5.4,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.78888888888889,0.933
+BRE/Butler 2016,55.0,Fig. 14,new DN25 RotaryB,lab rig,5.0,0.05,energy_error_pct,-10.0,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.78888888888889,1.727
+BRE/Butler 2016,55.0,Fig. 14,new DN25 VortexB,lab rig,5.0,0.5,energy_error_pct,4.1,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.438888888888889,0.754
+BRE/Butler 2016,55.0,Fig. 14,new DN25 UltrasonicA,lab rig,5.0,0.5,energy_error_pct,3.6,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.438888888888889,0.662
+BRE/Butler 2016,55.0,Fig. 14,new DN25 UltrasonicB,lab rig,5.0,0.5,energy_error_pct,3.1,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.438888888888889,0.57
+BRE/Butler 2016,55.0,Fig. 14,new DN25 UltrasonicD,lab rig,5.0,0.5,energy_error_pct,3.1,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.438888888888889,0.57
+BRE/Butler 2016,55.0,Fig. 14,new DN25 RotaryA,lab rig,5.0,0.5,energy_error_pct,1.8,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.438888888888889,0.331
+BRE/Butler 2016,55.0,Fig. 14,new DN25 UltrasonicC,lab rig,5.0,0.5,energy_error_pct,0.1,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.438888888888889,0.018
+BRE/Butler 2016,55.0,Fig. 14,new DN25 UltrasonicD,lab rig,5.0,1.0,energy_error_pct,3.9,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.419444444444444,0.72
+BRE/Butler 2016,55.0,Fig. 14,new DN25 UltrasonicB,lab rig,5.0,1.0,energy_error_pct,3.1,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.419444444444444,0.572
+BRE/Butler 2016,55.0,Fig. 14,new DN25 VortexB,lab rig,5.0,1.0,energy_error_pct,2.8,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.419444444444444,0.517
+BRE/Butler 2016,55.0,Fig. 14,new DN25 UltrasonicC,lab rig,5.0,1.0,energy_error_pct,2.7,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.419444444444444,0.498
+BRE/Butler 2016,55.0,Fig. 14,new DN25 VortexA,lab rig,5.0,1.0,energy_error_pct,1.5,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.419444444444444,0.277
+BRE/Butler 2016,55.0,Fig. 14,new DN25 RotaryB,lab rig,5.0,1.0,energy_error_pct,0.5,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.419444444444444,0.092
+BRE/Butler 2016,55.0,Fig. 14,new DN25 RotaryA,lab rig,5.0,1.5,energy_error_pct,3.3,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.412962962962963,0.61
+BRE/Butler 2016,55.0,Fig. 14,new DN25 UltrasonicD,lab rig,5.0,1.5,energy_error_pct,1.9,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.412962962962963,0.351
+BRE/Butler 2016,55.0,Fig. 14,new DN25 UltrasonicB,lab rig,5.0,1.5,energy_error_pct,1.0,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.412962962962963,0.185
+BRE/Butler 2016,55.0,Fig. 14,new DN25 UltrasonicC,lab rig,5.0,1.5,energy_error_pct,0.1,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.412962962962963,0.018
+BRE/Butler 2016,55.0,Fig. 14,new DN25 VortexB,lab rig,5.0,1.5,energy_error_pct,-0.8,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.412962962962963,0.148
+BRE/Butler 2016,55.0,Fig. 14,new DN25 VortexA,lab rig,5.0,1.5,energy_error_pct,-1.3,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.412962962962963,0.24
+BRE/Butler 2016,55.0,Fig. 14,new DN25 UltrasonicC,lab rig,5.0,2.0,energy_error_pct,3.2,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.409722222222223,0.592
+BRE/Butler 2016,55.0,Fig. 14,new DN25 UltrasonicA,lab rig,5.0,2.0,energy_error_pct,2.8,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.409722222222223,0.518
+BRE/Butler 2016,55.0,Fig. 14,new DN25 UltrasonicB,lab rig,5.0,2.0,energy_error_pct,2.1,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.409722222222223,0.388
+BRE/Butler 2016,55.0,Fig. 14,new DN25 UltrasonicD,lab rig,5.0,2.0,energy_error_pct,1.7,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.409722222222223,0.314
+BRE/Butler 2016,55.0,Fig. 14,new DN25 RotaryB,lab rig,5.0,2.0,energy_error_pct,-1.0,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.409722222222223,0.185
+BRE/Butler 2016,55.0,Fig. 14,new DN25 RotaryA,lab rig,5.0,2.0,energy_error_pct,-1.2,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.409722222222223,0.222
+BRE/Butler 2016,55.0,Fig. 14,new DN25 VortexB,lab rig,5.0,2.0,energy_error_pct,-2.0,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.409722222222223,0.37
+BRE/Butler 2016,55.0,Fig. 14,new DN25 VortexA,lab rig,5.0,2.0,energy_error_pct,-3.4,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,5.409722222222223,0.628
+BRE/Butler 2016,55.0,Fig. 15,new DN25 UltrasonicC,lab rig,10.0,1.0,energy_error_pct,4.2,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,4.219444444444445,0.995
+BRE/Butler 2016,55.0,Fig. 15,new DN25 UltrasonicD,lab rig,10.0,1.0,energy_error_pct,3.3,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,4.219444444444445,0.782
+BRE/Butler 2016,55.0,Fig. 15,new DN25 VortexA,lab rig,10.0,1.0,energy_error_pct,2.6,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,4.219444444444445,0.616
+BRE/Butler 2016,55.0,Fig. 15,new DN25 UltrasonicB,lab rig,10.0,1.0,energy_error_pct,2.0,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,4.219444444444445,0.474
+BRE/Butler 2016,55.0,Fig. 15,new DN25 UltrasonicA,lab rig,10.0,1.0,energy_error_pct,1.8,,VISUAL digitisation of raster figure (±0.2 %); overlapping markers may be missing,4.219444444444445,0.427
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 5",Axioma Qalcosonic,Test 1,3.63,0.08981666666666667,energy_error_pct,-1.185,,read from .ods (ref = SDM630 elec input − est. heat loss),6.46042111085381,0.183
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 5",Sontex 789,Test 1,3.63,0.09226666666666666,energy_error_pct,1.739,,read from .ods (ref = SDM630 elec input − est. heat loss),6.396103043042086,0.272
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 6",Axioma Qalcosonic,Higher flow rate,3.08000000000001,0.10458333333333333,energy_error_pct,-1.297,,read from .ods (ref = SDM630 elec input − est. heat loss),7.028906020937881,0.185
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 6",Sontex 789,Higher flow rate,3.1,0.10775,energy_error_pct,2.064,,read from .ods (ref = SDM630 elec input − est. heat loss),6.948307262430457,0.297
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 7",Axioma Qalcosonic,Higher power / temperature,5.82,0.09169999999999999,energy_error_pct,-1.815,,read from .ods (ref = SDM630 elec input − est. heat loss),5.213315745227289,0.348
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 7",Sontex 789,Higher power / temperature,5.84,0.09430000000000001,energy_error_pct,1.289,,read from .ods (ref = SDM630 elec input − est. heat loss),5.143164969469826,0.251
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 8",Axioma Qalcosonic,"Longer pipe runs to meters, 80cm straight to Axioma, followe",3.44000000000001,0.10936666666666667,energy_error_pct,-1.353,,read from .ods (ref = SDM630 elec input − est. heat loss),6.615365895725674,0.205
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 8",Sontex 789,"Longer pipe runs to meters, 80cm straight to Axioma, followe",3.43000000000001,0.11196666666666667,energy_error_pct,0.56,,read from .ods (ref = SDM630 elec input − est. heat loss),6.5729691868241265,0.085
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 9",Axioma Qalcosonic,test row 8,1.54,0.10693333333333334,energy_error_pct,-0.504,,read from .ods (ref = SDM630 elec input − est. heat loss),10.922091416480445,0.046
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 9",Sontex 789,test row 8,1.53,0.10918333333333334,energy_error_pct,0.999,,read from .ods (ref = SDM630 elec input − est. heat loss),10.919461480211075,0.091
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 10",Axioma Qalcosonic,test row 9,1.43,0.1149,energy_error_pct,-0.791,,read from .ods (ref = SDM630 elec input − est. heat loss),11.512486449823264,0.069
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 10",Sontex 789,test row 9,1.43,0.11728333333333334,energy_error_pct,0.947,,read from .ods (ref = SDM630 elec input − est. heat loss),11.462661397150526,0.083
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 11",Axioma Qalcosonic,test row 10,1.45,0.11493333333333333,energy_error_pct,-0.58,,read from .ods (ref = SDM630 elec input − est. heat loss),11.396705069738914,0.051
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 11",Sontex 789,test row 10,1.45,0.11728333333333334,energy_error_pct,0.903,,read from .ods (ref = SDM630 elec input − est. heat loss),11.346915074507653,0.08
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 12",Axioma Qalcosonic,Sontex replaced with another sontex,2.94000000000001,0.11018333333333333,energy_error_pct,-1.49,,read from .ods (ref = SDM630 elec input − est. heat loss),7.20768519175934,0.207
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 12",Sontex 789,Sontex replaced with another sontex,2.93,0.11213333333333333,energy_error_pct,-0.149,,read from .ods (ref = SDM630 elec input − est. heat loss),7.169879430062538,0.021
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 13",Axioma Qalcosonic,test row 12,2.95,0.11003333333333334,energy_error_pct,-1.194,,read from .ods (ref = SDM630 elec input − est. heat loss),7.194020986621071,0.166
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 13",Sontex 789,test row 12,2.92,0.112,energy_error_pct,-0.218,,read from .ods (ref = SDM630 elec input − est. heat loss),7.183993803000653,0.03
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 14",Axioma Qalcosonic,Turning the meters 90 degrees:,2.96,0.10971666666666667,energy_error_pct,-1.674,,read from .ods (ref = SDM630 elec input − est. heat loss),7.180642742088891,0.233
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 14",Sontex 789,Turning the meters 90 degrees:,2.94,0.11173333333333332,energy_error_pct,-0.56,,read from .ods (ref = SDM630 elec input − est. heat loss),7.156214991963372,0.078
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 15",Axioma Qalcosonic,"Original sontex, switch order, sontex first",2.06,0.15841666666666668,energy_error_pct,-1.985,,read from .ods (ref = SDM630 elec input − est. heat loss),8.9129158729267,0.223
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 15",Sontex 789,"Original sontex, switch order, sontex first",2.09,0.16308333333333333,energy_error_pct,2.159,,read from .ods (ref = SDM630 elec input − est. heat loss),8.792725414595624,0.246
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 16",Axioma Qalcosonic,lower flow rate,2.89,0.11051666666666667,energy_error_pct,-2.023,,read from .ods (ref = SDM630 elec input − est. heat loss),7.27792148200485,0.278
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 16",Sontex 789,lower flow rate,2.92,0.11361666666666667,energy_error_pct,1.868,,read from .ods (ref = SDM630 elec input − est. heat loss),7.182935087743976,0.26
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 17",Axioma Qalcosonic,"New axioma, 2nd sontex, axioma first",2.88,0.11098333333333334,energy_error_pct,-3.241,,read from .ods (ref = SDM630 elec input − est. heat loss),7.291810582169495,0.444
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 17",Sontex 789,"New axioma, 2nd sontex, axioma first",2.94,0.11166666666666666,energy_error_pct,-0.653,,read from .ods (ref = SDM630 elec input − est. heat loss),7.156259518732865,0.091
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 18",Axioma Qalcosonic,3rd Axioma,2.8,0.1133,energy_error_pct,-3.205,,read from .ods (ref = SDM630 elec input − est. heat loss),7.40829935975567,0.433
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 18",Sontex 789,3rd Axioma,2.85,0.11351666666666667,energy_error_pct,-1.337,,read from .ods (ref = SDM630 elec input − est. heat loss),7.283936975017193,0.184
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 19",Kamstrup,Kamstrup (using heat calc as res low),2.89,0.11076666666666667,energy_error_pct,-2.78,,read from .ods (ref = SDM630 elec input − est. heat loss),7.227482357939369,0.385
+OpenEnergyMonitor bench 2024,,"forum t/27306 #4, ods row 19",Sontex 789,Kamstrup (using heat calc as res low),2.91999999999999,0.11220000000000001,energy_error_pct,-1.075,,read from .ods (ref = SDM630 elec input − est. heat loss),7.183861174191568,0.15

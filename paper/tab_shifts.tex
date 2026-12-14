@@ -1,0 +1,13 @@
+\begin{tabular}{p{0.30\linewidth}llll}
+\toprule
+ & \multicolumn{2}{l}{Analysis year (\nBody{})} & \multicolumn{2}{l}{Second period (\nBodyZero{})} \\
+Choice & Median [95\,\% CI] & $|\Delta|\geq$\,\cBigSpf{} & Median [95\,\% CI] & $|\Delta|\geq$\,\cBigSpf{} \\
+\midrule
+Negative heat clipped to zero & \shClip{} [\shClipLo{}, \shClipHi{}] & \shClipBig{}\,\% & \shClipZ{} [\shClipLoZ{}, \shClipHiZ{}] & \shClipBigZ{}\,\% \\
+Registers instead of integrated power & \shReg{} [\shRegLo{}, \shRegHi{}] & \shRegBig{}\,\% & \shRegZ{} [\shRegLoZ{}, \shRegHiZ{}] & \shRegBigZ{}\,\% \\
+Gaps interpolated & \shInterp{} [\shInterpLo{}, \shInterpHi{}] & \shInterpBig{}\,\% & \shInterpZ{} [\shInterpLoZ{}, \shInterpHiZ{}] & \shInterpBigZ{}\,\% \\
+Gaps scaled by coverage & \shScale{} [\shScaleLo{}, \shScaleHi{}] & \shScaleBig{}\,\% & \shScaleZ{} [\shScaleLoZ{}, \shScaleHiZ{}] & \shScaleBigZ{}\,\% \\
+Standby excluded (boundary) & \shStby{} [\shStbyLo{}, \shStbyHi{}] & \shStbyBig{}\,\% & \shStbyZ{} [\shStbyLoZ{}, \shStbyHiZ{}] & \shStbyBigZ{}\,\% \\
+Clipped and standby excluded & \shClipStby{} [\shClipStbyLo{}, \shClipStbyHi{}] & \shClipStbyBig{}\,\% & \shClipStbyZ{} [\shClipStbyLoZ{}, \shClipStbyHiZ{}] & \shClipStbyBigZ{}\,\% \\
+\bottomrule
+\end{tabular}

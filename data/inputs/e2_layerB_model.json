@@ -1,0 +1,172 @@
+{
+ "counts": [
+  {
+   "source": "BRE/Butler 2016",
+   "g": "BRE",
+   "n_points": 43,
+   "n_meters": 8
+  },
+  {
+   "source": "OpenEnergyMonitor bench 2024",
+   "g": "Axioma",
+   "n_points": 14,
+   "n_meters": 3
+  },
+  {
+   "source": "OpenEnergyMonitor bench 2024",
+   "g": "Kamstrup",
+   "n_points": 1,
+   "n_meters": 1
+  },
+  {
+   "source": "OpenEnergyMonitor bench 2024",
+   "g": "Sontex",
+   "n_points": 15,
+   "n_meters": 2
+  }
+ ],
+ "variants": {
+  "oem": {
+   "groups": [
+    "Axioma",
+    "Sontex"
+   ],
+   "estimate": {
+    "mu": {
+     "Axioma": -2.5915816435156405,
+     "Sontex": 0.288071208555037
+    },
+    "beta": 0.5777086331722009,
+    "sigma_m": 1.1939168407850862,
+    "sigma_e": 0.528530307922946,
+    "mixedlm_ok": true
+   },
+   "boot_n": 906,
+   "boot_ci95": {
+    "mu_Axioma": [
+     -3.148,
+     4.511
+    ],
+    "mu_Sontex": [
+     -0.853,
+     6.742
+    ],
+    "beta": [
+     -79.736,
+     2.026
+    ],
+    "sigma_m": [
+     0.0,
+     1.203
+    ],
+    "sigma_e": [
+     0.319,
+     0.562
+    ]
+   },
+   "n_points": 29,
+   "n_meters": 5,
+   "mu_Axioma_minus_Sontex": {
+    "est": -2.8796528520706772,
+    "ci95": [
+     -4.707,
+     -1.205
+    ]
+   }
+  },
+  "bre": {
+   "groups": [
+    "BRE"
+   ],
+   "estimate": {
+    "mu": {
+     "BRE": 2.2663227221746
+    },
+    "beta": 9.793793793793794,
+    "sigma_m": 0.0,
+    "sigma_e": 2.5811451686069202,
+    "mixedlm_ok": true
+   },
+   "boot_n": 1000,
+   "boot_ci95": {
+    "mu_BRE": [
+     0.942,
+     5.019
+    ],
+    "beta": [
+     1.044,
+     20.746
+    ],
+    "sigma_m": [
+     0.0,
+     1.048
+    ],
+    "sigma_e": [
+     1.925,
+     3.28
+    ]
+   },
+   "n_points": 43,
+   "n_meters": 8
+  },
+  "pooled": {
+   "groups": [
+    "Axioma",
+    "Sontex",
+    "BRE"
+   ],
+   "estimate": {
+    "mu": {
+     "Axioma": -1.9905788934953947,
+     "Sontex": 0.18698224132215574,
+     "BRE": 1.5211300701277186
+    },
+    "beta": 2.5681124362088514,
+    "sigma_m": 1.4476025023561703,
+    "sigma_e": 2.40102224393311,
+    "mixedlm_ok": false
+   },
+   "boot_n": 891,
+   "boot_ci95": {
+    "mu_Axioma": [
+     -3.975,
+     -1.514
+    ],
+    "mu_Sontex": [
+     -1.356,
+     1.417
+    ],
+    "mu_BRE": [
+     0.439,
+     2.316
+    ],
+    "beta": [
+     -0.414,
+     7.43
+    ],
+    "sigma_m": [
+     0.004,
+     1.868
+    ],
+    "sigma_e": [
+     1.648,
+     3.072
+    ]
+   },
+   "n_points": 72,
+   "n_meters": 13,
+   "mu_Axioma_minus_Sontex": {
+    "est": -2.1775611348175503,
+    "ci95": [
+     -4.62,
+     -0.953
+    ]
+   }
+  }
+ },
+ "reference_uncertainty": {
+  "OEM_common_shift": "U(-1,1)% (SDM630 class 1, UNVERIFIED) + N(0,0.3)% heat-loss; added to mu_Axioma and mu_Sontex jointly",
+  "BRE_visual": "U(-0.2,0.2)% added to mu_BRE"
+ },
+ "header": "EXPLORATORY — exploration set; layer B from secondary bench data"
+}

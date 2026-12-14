@@ -1,0 +1,252 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[natbibapa]{apacite}
+\renewcommand{\doiprefix}{https://doi.org/\ignorespaces}
+\AtBeginDocument{\renewcommand{\BPBI}{.}\renewcommand{\BRetrievedFrom}{}}
+\usepackage[labelfont=bf,labelsep=space]{caption}
+\input{numbers}
+\graphicspath{{figs/}}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\figurename}{Fig.}
+\title{Online Resource 1\\[4pt] \large Same meters, different numbers: how processing conventions shift field-measured heat pump performance factors and programme comparisons}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\shortcites{bre_2016,oem_bench_2024,oiml_r75_2002,en1434_2022,mid_2014,jcgm101_2008,emoncms_app_2026,hpmon_src_2026,openmeteo2026}
+\noindent The analysis year is \dYearOne{} (\nMain{} systems) and the second period \dYearTwo{} (\nSzero{} systems). R0 denotes the reference computation (signed heat, integrated power, gaps dropped, standby included, \cFiveMin{}-minute data). Systems with cooling periods are those whose cooling-mode heat exceeded \cCoolPct{}\,\% of their platform heat; all other systems are called heating-only systems. Results marked exploratory were specified after the first results had been seen.
+
+\section{Analysis plans}
+\label{s:plan}
+Three analysis plans were written before the computations they govern, and the hash (SHA-256) of each was recorded locally; the plans are deposited with the code.
+The data had already been downloaded and explored when the plans were written, so the plans fix the list of specifications and outputs but are not a preregistration.
+The first plan fixed the \cNspec{} specifications, the outputs and three criteria on all systems: a median within-system range of at least \cRangeTen{}, at least one contrast whose bootstrap interval excludes zero, and a standard deviation of the difference between published and recomputed SPF that the time window does not explain.
+All three were met (Table~\ref{tab:s-gate}).
+The second plan was written after the first results showed that the largest differences between published and recomputed SPF concentrated in systems with cooling periods; it fixed their separation, the flag for an implausible heating SPF (below \cUnphysLo{} or above \cUnphysHi{}) and the use of R0 as the reported SPF in Sects.~\ref{s:meter}--\ref{s:rankfit}.
+The third plan fixed the exploratory analyses of the heating SPF of systems with cooling periods, the register contrast, the comparison over the same window, the split of the second period and the operating map of heating-only systems.
+The bootstrap used \cBoot{} resamples of systems.
+
+\begin{table}[h]
+\centering
+\caption{Results on all systems under the first plan (systems with and without cooling periods)}
+\label{tab:s-gate}
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.42\linewidth}ll}
+\toprule
+Quantity & Analysis year (\nMain{}) & Second period (\nSzero{}) \\
+\midrule
+Median within-system range, \cNspec{} specifications & \gRangeV{} [\gRangeLoV{}, \gRangeHiV{}] & \gRangeZ{} [\gRangeLoZ{}, \gRangeHiZ{}] \\
+Systems with range $\geq$\,\cRangeTen{} (\%) & \gTenV{} & \gTenZ{} \\
+Median range without the standby choice & \gNoDV{} & \gNoDZ{} \\
+Median shift, registers & \gRegV{} & \gRegZ{} \\
+Median shift, standby excluded & \gStbyV{} & \gStbyZ{} \\
+Median shift, negative heat clipped & \gClipV{} & \gClipZ{} \\
+SD of published minus clipped recomputation, same window & \gSdV{} [\gSdLoV{}, \gSdHiV{}] & \gSdZ{} [\gSdLoZ{}, \gSdHiZ{}] \\
+Robust SD of the same difference & \gRsdV{} & \gRsdZ{} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Data and windows}
+\label{s:data}
+The analysis-year statistics table of the platform covers \dVoneStart{} to \dVoneEnd{} (exclusive), the same window as the time series.
+The second-period table is the platform's rolling \cDays{}-day table; its window was reconstructed from the platform source code \citep{hpmon_src_2026}, and the time series were restricted to the common window from \dSzeroStart{} to \dSzeroEnd{}.
+The \cTenSys{} systems with \cTenSec{}-second data were drawn by stratified sampling: three heat meter brands times three tertiles of the heat-weighted temperature difference, with a fixed random seed.
+For each period one week in January, April, July and October was used (\cWeeks{} weeks); after the systems with cooling periods were removed, \nTenV{} and \nTenS{} systems remained.
+All analyses used series and tables stored locally before the analysis plans were written.
+
+\section{Systems with cooling periods}
+\label{s:platform}
+The daily statistics are computed by the file \texttt{myheatpump\_process.php} of the MyHeatpump application \citep{emoncms_app_2026}.
+At commit \dCommit{} (\dCommitDate{}) the relevant steps are as follows.
+Values missing for less than \cGapMin{} minutes are replaced by the last valid value.
+Heat and electricity are integrated at the series interval over samples with valid heat and non-negative electricity, keeping the sign of heat.
+Samples are flagged as cooling when a cooling feed says so or, if automatic detection is enabled, when the day's negative heat is at least a quarter of its positive heat (ratio \cAutoCool{}) and the negative-heat run lasts at least \cAutoSec{}\,s; flagged heat is multiplied by $-1$ and added to the combined heat, and flagged electricity is reported as cooling electricity.
+Register energies are differences of cumulative feeds over the day, and the platform sums daily rows over the requested window \citep{hpmon_src_2026}.
+
+For a system with cooling periods the inversion rule implies that platform heat equals the signed integral plus twice the cooling-mode heat; this held within a median of \cIdV{}\,\% (analysis year) and \cIdZ{}\,\% (second period).
+The heating SPF used in the main text is (platform heat $-$ cooling heat) / (platform electricity $-$ cooling electricity); computed instead from R0 as (R0 heat $+$ cooling heat) / (R0 electricity $-$ cooling electricity) it agreed within a median of \coolSerDiff{} (\coolSerDiffZ{}).
+No heating SPF was below \cUnphysLo{} (\coolNlow{} and \coolNlowZ{} systems), whereas R0 was below \cUnphysLo{} in \nUnphys{} and \nUnphysZero{} of these systems.
+In the second period the published SPF exceeded the heating SPF by a median of \coolGapZ{} (quartiles \coolGapLoZ{} and \coolGapHiZ{}), and \coolSeasCZ{}\,\% of their negative heat fell between May and September (heating-only air-source systems: \coolSeasBZ{}\,\%).
+Table~\ref{tab:s-sens} gives the number of systems with cooling periods for four thresholds (exploratory).
+Across these thresholds, the median register contrast of the remaining systems ranged from \sensRegMin{} to \sensRegMax{} (second period \sensRegMinZ{} to \sensRegMaxZ{}), the median range without the standby choice from \sensRgMin{} to \sensRgMax{} (\sensRgMinZ{} to \sensRgMaxZ{}), and reproduction within \cTolSpf{} from \sensRepMin{} to \sensRepMax{}\,\% (\sensRepMinZ{} to \sensRepMaxZ{}\,\%).
+The identifiers of the systems with cooling periods and the per-system values are listed in the deposited tables.
+
+\begin{table}[h]
+\centering
+\caption{Number of systems with cooling periods by threshold (exploratory)}
+\label{tab:s-sens}
+\small
+\input{tab_s_sens.tex}
+\end{table}
+
+\section{Further results on processing choices}
+\label{s:conv}
+The \cNinteg{} integration specifications combine (a) signed or clipped heat, (c) dropped, interpolated or scaled gaps and (d) standby included or excluded; the register value is the thirteenth.
+Interpolation filled gaps linearly inside the series; scaling divided each channel's energy by its coverage.
+A register value was used only when its ratio to R0 lay within a factor of \cRegLn{}.
+The variance decomposition (Table~\ref{tab:s-vd}) splits, within each system, the variance across the \cNspec{} specifications into the register contrast and, within the \cNinteg{} integration specifications, the main effects of (a), (c) and (d) and their interactions.
+The design is unbalanced, with \cNinteg{} integration specifications and one register value, so the share of the register contrast depends on this construction; the decomposition is descriptive.
+Because \cNinteg{} specifications are integrations and one is a register value, the share of the register contrast depends on this construction.
+
+\begin{table}[h]
+\centering
+\caption{Spread of the per-system shift against R0 (heating-only systems)}
+\label{tab:s-pct}
+\small
+\input{tab_s_pct.tex}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Decomposition of the within-system variance across the \cNspec{} specifications (heating-only systems): share of the summed variance of the fleet and median share per system}
+\label{tab:s-vd}
+\small
+\input{tab_s_vd.tex}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Register contrast by heat meter brand, brands with at least ten heating-only systems (exploratory): median SPF gap (registers minus R0) and median heat part $\ln(H_{reg}/H_{R0})$}
+\label{tab:s-brand}
+\small
+\input{tab_s_brand.tex}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Second period, heating-only systems: systems also in the analysis year and new systems (exploratory)}
+\label{tab:s-period}
+\small
+\input{tab_s_period.tex}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Ranking under each choice compared with the R0 ranking (heating-only systems): Spearman correlation, median absolute rank shift and share of systems shifted by at least \cRankTen{} ranks}
+\label{tab:s-rank}
+\small
+\input{tab_s_rank.tex}
+\end{table}
+
+\section{Operating conditions}
+\label{s:op}
+A step counted as running when temperatures and heat were valid and heat and electricity were positive.
+In heating-only systems of the analysis year, \HtwoBody{}\,\% of the heat of running steps was delivered below \cThreeK{}\,K and \binLtTwoBody{}\,\% below \cTwoK{}\,K (Fig.~\ref{fig:s-dt}); over all \nMain{} systems the shares were \HtwoEst{} and \binLtTwo{}\,\%.
+\cThreeK{}\,K is the smallest rated minimum temperature difference $\Delta\Theta_{\min}$ permitted by the Measuring Instruments Directive \citep{mid_2014} and was assumed for all meters; the actual $\Delta\Theta_{\min}$ of each meter was not available.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\linewidth]{fig_heat_by_dT_body.pdf}
+\caption{Share of heat by flow--return temperature difference, heating-only systems of the analysis year ($n=$\,\nBody{}, running steps, \cFiveMin{}-minute data), with the class~2 maximum permissible error for $\Delta\Theta_{\min}=\cThreeK{}$\,K at or above the permanent flow rate}
+\label{fig:s-dt}
+\end{figure}
+
+\section{Metering-error scenarios}
+\label{s:meter}
+\textit{Legal limits.}
+For each running step the maximum permissible error components of the calculator, the temperature pair and the flow sensor were computed with $\Delta\Theta_{\min}=$\,\cThreeK{}\,K (permanent flow \cQp{}\,m$^3$/h, $\Delta T$ floored at \cDtFloor{}\,K) \citep{oiml_r75_2002,en1434_2022}.
+Below $\Delta\Theta_{\min}$ the formulas are an extrapolation, which applies to the heat share given in Sect.~\ref{s:op}.
+The annual heat error is the heat-weighted sum of the components with independent rectangular errors fixed for the year and independent between systems; these are assumptions, not properties of the limits.
+The in-service variant doubled the limits (factor \cFactorTwo{}).
+
+\textit{Bench-informed.}
+Bench energy errors were modelled as $e_{jt} = \mu_g + \beta(1/\Delta T_{jt} - \cWref{}) + m_j + \eta_{jt}$ for meter $j$ and test $t$, with brand groups and anonymised BRE meters (\benchPoints{} of \benchPointsAll{} points from \benchMeters{} of \benchMetersAll{} meters; the single point of one further brand was not fitted) \citep{bre_2016,oem_bench_2024}.
+Parameters were estimated by least squares with a between-meter variance, and their uncertainty by a bootstrap over meters.
+In the pooled fit $\beta$ was \betaPool{}\,\%\,K (\betaPoolLo{} to \betaPoolHi{}), an interval that includes zero; in the BRE-only fit \betaBre{}\,\%\,K (\betaBreLo{} to \betaBreHi{}).
+Variants used only one source or treated the residual $\eta$ as a fixed error per system.
+Bench coverage counted heat inside the flow--$\Delta T$ box of the bench tests, with both sources as one box (\covPre{}\,\% of heat, all systems) or each source separately (\eTwoUnion{}\,\%).
+
+\textit{Electricity.}
+Electricity was split into current bands at \cVolt{}\,V and power factor \cPf{} ($I_{\min}=$\,\litImin{}\,A, transitional current \litItr{}\,A assumed), with bounds of $\pm$\cElecIec{} or $\pm$\cElecMid{}\,\% above $I_{\min}$ and $\pm$\cElecLow{}\,\% below \citep{mid_2014}.
+Each of \nDraws{} Monte Carlo draws gives $X_s = \mathrm{SPF}_{s}(1+e_{E,s})/(1+e_{Q,s})$ with R0 as $\mathrm{SPF}_s$ \citep{jcgm101_2008}.
+None of these scenarios was validated in the field.
+
+\begin{table}[h]
+\centering
+\caption{Metering error with R0 as the reported SPF (heating-only systems, analysis year): median per-system 95\,\% half-width, median 95\,\% rank interval as share of the fleet, share of systems with a rank interval of at least \cFivePctFleet{}\,\% of the fleet, share of unresolved pairs; -- not computed for that scenario}
+\label{tab:s-budget}
+\small
+{\setlength{\tabcolsep}{2.5pt}\input{tab_s_budget.tex}}
+\end{table}
+
+\section{Rank intervals for generic errors}
+\label{s:rankfit}
+Each system was given an independent normal relative error whose median 95\,\% half-width $u$ ranged from \cUlo{} to \cUhi{}, and the median 95\,\% rank interval as share of the fleet was simulated for each $u$.
+A line through the origin, $c\,u/s$, was fitted to the simulated curve, with $s$ the inverse of the kernel density of SPF at the median (Gaussian kernel, Scott's bandwidth); with R0 SPF of heating-only systems, $s=$\,\sTwo{} and $c=$\,\cTwo{}, and the median SPF was \spfMed{} (quartiles \spfQone{} and \spfQthree{}).
+Rank intervals of \cTenPctFleet{} and \cFivePctFleet{}\,\% of the fleet require $u=$\,\uTen{} and \uFive{} when read from the simulated curve by linear interpolation, and $u=$\,\uTenLin{} and \uFiveLin{} from the fitted line; the difference arises because the simulated curve is not exactly linear.
+Only the part of an error that is not shared between systems enters $u$.
+
+\section{Channel checks}
+\label{s:audit}
+Four checks used the physical relation between channels:
+(D1) the ratio $k = P/(q\,\rho c_p\,\Delta T)$ of metered heat to heat computed from flow and temperatures outside \cKlo{}--\cKhi{}, or no flow unit that reproduces the metered heat;
+(D2) more than \cDtwoPct{}\,\% of positive heat delivered at compressor-off steps;
+(D3) an air-source system without negative heat in winter (below \cDthreePct{}\,\% of positive heat);
+(D4) a step change of more than \cDfourPct{}\,\% in monthly $k$.
+The SPF effect of correcting a flag was not estimated, because for D1 and D4 the correct value is not identifiable from the data.
+
+\begin{table}[h]
+\centering
+\caption{Systems flagged by the channel checks (heating-only systems)}
+\label{tab:s-audit}
+\small
+\input{tab_s_audit.tex}
+\end{table}
+
+\section{Idle-state signature}
+\label{s:idle}
+When the circulation pump runs and the compressor has been off for \cSettle{}~minutes, flow and return should have nearly the same temperature.
+Within each system the idle difference was regressed on $(T_w - T_{out})/q$, with $T_w$ the mean water temperature, $T_{out}$ the hourly outdoor temperature at the system's location \citep{openmeteo2026} and $q$ the flow rate; the intercept $\delta$ is the idle signature, and a positive value means that the flow sensor reads higher.
+Idle steps began \cSettle{} minutes after the last compressor operation; a specification with \cIdleMin{} minutes was not used because the \cTenSec{}-second data showed that the idle difference still decayed after \cIdleMin{} minutes.
+Outdoor temperatures came from the Open-Meteo Historical Weather API for \idleWeatherCells{} grid cells; only grid-cell coordinates were sent.
+An injected offset counted as recovered when the bootstrap interval of the change in $\delta$ between half-years excluded zero, in systems whose $\delta$ had not changed significantly before the addition.
+The signature was estimable for \idleNest{} systems in the analysis year and \idleNestOther{} in the second period (the latter count was checked against the per-system table and is not the number of systems shared between the periods).
+Its median was \idleDeltaMed{}\,K, the same size as the residual transient at the end of the settling window (\idleTransForty{}\,K), and the consistency test with operating data gave the same sign in \idleFalsSame{}\,\% of systems; its origin is therefore unresolved (Fig.~\ref{fig:s-idle}, Table~\ref{tab:s-idle}).
+
+\begin{table}[h]
+\centering
+\caption{Idle-state signature}
+\label{tab:s-idle}
+\small
+\begin{tabular}{lll}
+\toprule
+Quantity & Analysis year & Second period \\
+\midrule
+Systems analysed / fitted / estimable & \nMain{} / \idleOk{} / \idleNest{} & \exN{} / -- / \idleNestOther{} \\
+Half-year Spearman (estimable) & \idleHalf{} (\idleHalfN{} systems) & \idleHalfOther{} \\
+Half-year Spearman, $T_w - T_{out}$ alone & \idleBhalf{} & -- \\
+Odd/even days Spearman & \idleOddEven{} & -- \\
+Pump-speed pairs vs regression, fitted / estimable & \idleNEallRho{} (\idleNEall{}) / \idleNErho{} (\idleNEn{}) & -- \\
+Injected offset \cInjFive{}\,K recovered (\%) & \idleInjFive{} (\idleInjN{} systems) & \idleInjFiveOther{} \\
+Heat-exchange coefficient positive (\%) & \idleApos{} & \idleAposOther{} \\
+Consistency test with operating data: same sign (\%) & \idleFalsSame{} (\idleFalsN{} systems) & \idleFalsSameOther{} \\
+Consistency test: rank correlation & \idleFalsRho{} (\idleFalsRange{} systems) & -- \\
+Between periods: Spearman; median absolute change (K) & \multicolumn{2}{l}{\idleYears{}; \idleDriftAbs{} (\idleYearsN{} systems)} \\
+\cTenSec{}-second transient at \cIdleMin{} / \cSettle{} minutes (K) & \multicolumn{2}{l}{\idleTransFifteen{} / \idleTransForty{} (\idleTransN{} of \idleTransFiles{} system-weeks)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig5_idle.pdf}
+\caption{Idle signature $\delta$ (flow minus return temperature at idle circulation) of the estimable systems in the analysis year ($n=$\,\idleNest{}). (a) Distribution. (b) Signature from the first and the second half-year; dashed line: equality}
+\label{fig:s-idle}
+\end{figure}
+
+\bibliographystyle{apacite}
+\bibliography{refs}
+\end{document}
